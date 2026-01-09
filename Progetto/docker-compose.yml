@@ -1,0 +1,36 @@
+services:
+  vieniconnoi-frontend:
+    build: 
+      context: ./frontend
+      dockerfile: dockerfile
+    image: vieniconnoi-frontend:latest
+    stdin_open: true
+    ports:
+      - "5173:5173"
+    networks:
+      - vieniconnoi
+  vieniconnoi-backend:
+    build: 
+      context: ./backend
+      dockerfile: dockerfile
+    image: vieniconnoi-backend:latest
+    ports:
+      - "5000:5000"
+    networks:
+      - vieniconnoi
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - vieniconnoi
+networks:
+  vieniconnoi:
+    driver: bridge
+volumes:
+  mongo-data:
+    driver: local

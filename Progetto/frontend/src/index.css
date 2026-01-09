@@ -1,0 +1,126 @@
+@tailwind utilities;
+
+/* 1. IMPOSTAZIONI GLOBALI */
+html {
+  font-size: 18px; 
+}
+
+body {
+  background-color: #8dafaf;
+  margin: 0;
+  /* CAMBIATO: Usiamo Poppins come font principale */
+  font-family: 'Poppins', sans-serif;
+  color: #1a202c;
+  overflow: hidden; 
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  /* Questo serve a centrare il contenuto del login */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. STILI PER LA BARRA IN ALTO (HEADER) */
+/* Questo gestisce le scritte agli angoli */
+.header-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 50px; /* Spazio dai bordi */
+  display: flex;
+  justify-content: space-between; /* Uno a sinistra, uno a destra */
+  align-items: center;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.brand-logo {
+  font-size: 32px;  /* Scritta Sinistra MOLTO GRANDE */
+  font-weight: 700;
+  color: #2C3E50;
+  text-decoration: none;
+}
+
+.top-link {
+  font-size: 24px;  /* Scritta Destra GRANDE */
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.5);
+  padding: 10px 25px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.top-link:hover {
+  background-color: white;
+  color: #8dafaf;
+}
+
+/* 3. STILI PER IL RIQUADRO CENTRALE (CARD) */
+.card-container {
+  background: white;
+  padding: 60px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 255, 200, 0.4); /* Alone luminoso */
+  max-width: 600px;
+  width: 90%;
+}
+
+.welcome-icon {
+  font-size: 80px; /* Mano gigante */
+  margin-bottom: 20px;
+  display: block;
+}
+
+.title {
+  font-size: 56px; /* "Benvenuto!" GIGANTE */
+  font-weight: 700;
+  color: #557A87;
+  margin: 10px 0;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 24px; /* Sottotitolo più grande */
+  color: #2C3E50;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.instruction {
+  font-size: 16px;
+  color: #607D8B;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.btn-link {
+  font-size: 22px; /* Link di azione grande */
+  font-weight: 700;
+  color: #3b8ea5;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* 4. TUE REGOLE VECCHIE (CALENDARIO) */
+.rbc-day-bg { background-color: white; }
+.rbc-calendar { height: 100% !important; width: 100% !important; background-color: white; border-radius: 8px; }
+.rbc-month-view { border: 1px solid #ddd; background-color: white; }
+.rbc-header { padding: 10px 0 !important; font-weight: bold; background-color: #f3f4f6; border-bottom: 1px solid #ddd; font-size: 1rem !important; }
+.rbc-date-cell { padding: 5px !important; font-weight: bold; font-size: 1.1rem !important; }
+.rbc-event { border-radius: 4px !important; padding: 4px 6px !important; font-size: 1rem !important; }
